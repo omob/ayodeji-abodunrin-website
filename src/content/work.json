@@ -1,0 +1,51 @@
+{
+  "cards": [
+    {
+      "title": "Ojuri",
+      "subtitle": "Creator & Maintainer · 2026–Present",
+      "body": "Open-source multi-agent system for fraud detection on mobile money and payment transactions. Designed around agent orchestration, rule and model registries, and an operator dashboard for analyst review.",
+      "link": { "href": "https://ojuri.io", "label": "Visit ojuri.io →" }
+    },
+    {
+      "title": "9jaPay",
+      "subtitle": "Senior Backend Engineer & Engineering Manager · 2024–Present",
+      "body": "Leading backend engineering at a Nigerian fintech building payment processing and developer-platform infrastructure. Work spans interbank transfer pipelines, ledger and reconciliation systems, fraud detection APIs, and the developer interfaces that sit on top.",
+      "stack": "Node.js, TypeScript, PostgreSQL, GraphQL, Kafka, Google Pub/Sub, AWS."
+    },
+    {
+      "title": "Canalis Labs",
+      "subtitle": "Head of Engineering · 2022–Present",
+      "body": "Heading engineering at a multi-practice technology and transformation firm. Owning engineering strategy, architecture, hiring, and delivery across the firm's client portfolio — from regulated financial services to enterprise platforms to high-growth startups."
+    },
+    {
+      "title": "Enterprise Insurance Platforms",
+      "subtitle": "Architecture & Delivery · via Canalis",
+      "body": "Designed and delivered system architecture for enterprise insurance platforms spanning Life, General, and Health product lines. Work covered policy administration, underwriting, dual-database financial accounting infrastructure, and regulatory reporting (WHT remittance, fund reconciliation)."
+    },
+    {
+      "title": "Wema Bank",
+      "subtitle": "Software Engineer, Automation & Innovations · April 2021 – June 2022",
+      "body": "Built the bank's Debit Card Autorenewal platform — microservices and a self-service portal that handled customer notifications, card-renewal debits, and a deduplication queue for bankwide instant issuance. Also delivered an enterprise mood-and-feedback platform spanning four modules used across the organisation.",
+      "stack": ".NET Core (C#), ASP.NET Core MVC, React, Microsoft SQL Server."
+    },
+    {
+      "title": "Deevcorp Digital Agency",
+      "subtitle": "Founder & Lead Engineer",
+      "body": "Founded and lead the engineering at Deevcorp, a digital agency shipping product work for clients across web, mobile, and payments. Notable builds include an employee shift-scheduling and time-sheet platform, and an online retail application supporting one-off payments and recurring subscription billing with stored payment instruments.",
+      "stack": "Node.js, React, React Native, MongoDB."
+    },
+    {
+      "title": "Paul Usoro & Co",
+      "subtitle": "Head, Information Technology · September 2017 – March 2021",
+      "body": "Headed IT for one of Nigeria's leading commercial law firms. Revamped the firm's web presence, drove the migration to Microsoft 365 and SharePoint, and ran end-user training, support, and infrastructure across servers, networks, and IT policy."
+    }
+  ],
+  "talks": [
+    {
+      "title": "Model Context Protocol",
+      "subtitle": "DevCommunity Mentorship · December 2025",
+      "body": "Talk covering the Model Context Protocol (MCP) specification and how it standardizes the integration layer between AI models and external systems and APIs.",
+      "link": { "href": "#", "label": "View on LinkedIn →" }
+    }
+  ]
+}

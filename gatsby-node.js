@@ -2,9 +2,8 @@ const path = require("path");
 
 const availableTypesWithPages = ["portfolios", "blogs"];
 
-// create pages individually
 exports.createPages = async ({ graphql, actions }) => {
-  const { createPage } = actions;
+  const { createPage, createRedirect } = actions;
   const { data } = await graphql(`
     {
       portfolios: allMarkdownRemark {
@@ -28,5 +27,18 @@ exports.createPages = async ({ graphql, actions }) => {
         slug: portfolio.frontmatter.slug,
       },
     });
+  });
+
+  const legacyRedirects = [
+    { fromPath: "/portfolios", toPath: "/work" },
+    { fromPath: "/portfolios/", toPath: "/work" },
+    { fromPath: "/work-history", toPath: "/work" },
+    { fromPath: "/work-history/", toPath: "/work" },
+    { fromPath: "/hobbies", toPath: "/" },
+    { fromPath: "/hobbies/", toPath: "/" },
+  ];
+
+  legacyRedirects.forEach(({ fromPath, toPath }) => {
+    createRedirect({ fromPath, toPath, isPermanent: true, redirectInBrowser: true });
   });
 };

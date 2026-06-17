@@ -1,5 +1,5 @@
 import { Link } from "gatsby";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import styled from "styled-components";
 import UserInfo from "./userInfo";
 
@@ -18,26 +18,26 @@ const SideNavWrapper = styled.div`
   background: ${({ theme }) => theme.colors.dark};
   transform: ${({ isOpen }) =>
     isOpen ? "translateX(0)" : "translateX(-340px)"};
-  transition: 0.7s;
-  top: 0;
   bottom: 0;
   align-items: center;
   padding-top: 2em;
-  @media (max-width: 550px) {
-    & {
-      width: 260px;
-      overflow-y: scroll;
-    }
+
+  @media (max-width: 768px) {
+    transition: transform 0.4s ease;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 769px) {
+    transform: translateX(0);
     padding-top: 6em;
   }
 
+  @media (max-width: 550px) {
+    width: 260px;
+    overflow-y: scroll;
+  }
+
   @media screen and (max-height: 550px) {
-    & {
-      overflow: scroll;
-    }
+    overflow: scroll;
   }
 `;
 
@@ -101,32 +101,20 @@ const navUrls = [
     label: "Intro",
   },
   {
-    url: "/portfolios",
-    label: "Portfolios",
+    url: "/work",
+    label: "Work",
   },
   {
     url: "/blogs",
     label: "Blog",
   },
   {
-    url: "/work-history",
-    label: "Work history",
-  },
-  {
-    url: "/hobbies",
-    label: "Hobbies",
+    url: "/contact",
+    label: "Contact",
   },
 ];
 
 const SideBar = ({ isOpen = true }) => {
-  const [location, setLocation] = useState(null);
-
-  useEffect(() => {
-    if (typeof window !== `undefined`) {
-      setLocation(window.location);
-    }
-  }, []);
-
   return (
     <Root>
       <SideNavWrapper isOpen={isOpen}>
@@ -136,12 +124,8 @@ const SideBar = ({ isOpen = true }) => {
             <Link
               key={label}
               to={url}
-              className={
-                location?.pathname === url ||
-                location?.pathname.includes(label.toLowerCase())
-                  ? "active"
-                  : null
-              }
+              activeClassName="active"
+              partiallyActive={url !== "/"}
             >
               {label}
             </Link>

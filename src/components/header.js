@@ -1,6 +1,6 @@
 import { Link } from "gatsby";
 import PropTypes from "prop-types";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import styled from "styled-components";
 
 const HeaderWrapper = styled.header`
@@ -57,32 +57,20 @@ const navUrls = [
     label: "Intro",
   },
   {
-    url: "/portfolios",
-    label: "Portfolios",
+    url: "/work",
+    label: "Work",
   },
   {
     url: "/blogs",
     label: "Blog",
   },
   {
-    url: "/work-history",
-    label: "Work history",
-  },
-  {
-    url: "/hobbies",
-    label: "Hobbies",
+    url: "/contact",
+    label: "Contact",
   },
 ];
 
 const Header = ({ siteTitle }) => {
-  const [location, setLocation] = useState(null);
-
-  useEffect(() => {
-    if (typeof window !== `undefined`) {
-      setLocation(window.location);
-    }
-  }, []);
-
   return (
     <HeaderWrapper>
       <NavBar>
@@ -91,12 +79,8 @@ const Header = ({ siteTitle }) => {
             <Link
               key={label}
               to={url}
-              className={
-                location?.pathname === url ||
-                location?.pathname.includes(label.toLowerCase())
-                  ? "active"
-                  : null
-              }
+              activeClassName="active"
+              partiallyActive={url !== "/"}
             >
               {label}
             </Link>

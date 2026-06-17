@@ -98,8 +98,7 @@ const ProjectDetail = ({ data: { project } }) => {
       <HeaderBanner>
         <h1>{project.frontmatter.title}</h1>
         <BreadCrumbs>
-          <Link to="/">Home</Link> {">"}{" "}
-          <Link to="/portfolios"> Portfolios </Link>
+          <Link to="/">Home</Link> {">"} <Link to="/work"> Work </Link>
           {">"} {project.frontmatter.title}
         </BreadCrumbs>
       </HeaderBanner>
