@@ -4,11 +4,11 @@ require("dotenv").config({
 
 module.exports = {
   siteMetadata: {
-    title: `Ayodeji Abodunrin Portfolio Website`,
-    description: ``,
+    title: `Ayodeji Abodunrin — Backend Engineer & Solutions Architect`,
+    description: `Backend engineer and solutions architect based in Lagos. Building payment infrastructure, leading engineering at 9jaPay and Canalis Labs, and open-sourcing Ojuri — a multi-agent fraud detection platform.`,
     author: `@omo_b33`,
     url: `https://www.ayodejiabodunrin.com`,
-    twitterUsername: "@omob_33",
+    twitterUsername: "@omo_b33",
     image: "/twitter-card.png",
     siteUrl: `https://www.ayodejiabodunrin.com`,
   },

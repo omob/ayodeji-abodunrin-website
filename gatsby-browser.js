@@ -1,7 +1,11 @@
-/**
- * Implement Gatsby's Browser APIs in this file.
- *
- * See: https://www.gatsbyjs.org/docs/browser-apis/
- */
+import React from "react";
+import { ThemeProvider } from "styled-components";
+import { GlobalStyles } from "./src/components/theme/global";
+import { darkTheme } from "./src/components/theme/theme";
 
-// You can delete this file if you're not using it
+export const wrapRootElement = ({ element }) => (
+  <ThemeProvider theme={darkTheme}>
+    <GlobalStyles />
+    {element}
+  </ThemeProvider>
+);

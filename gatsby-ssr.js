@@ -1,7 +1,22 @@
-/**
- * Implement Gatsby's SSR (Server Side Rendering) APIs in this file.
- *
- * See: https://www.gatsbyjs.org/docs/ssr-apis/
- */
+import React from "react";
+import { ThemeProvider } from "styled-components";
+import { GlobalStyles } from "./src/components/theme/global";
+import { darkTheme } from "./src/components/theme/theme";
 
-// You can delete this file if you're not using it
+export const wrapRootElement = ({ element }) => (
+  <ThemeProvider theme={darkTheme}>
+    <GlobalStyles />
+    {element}
+  </ThemeProvider>
+);
+
+export const onRenderBody = ({ setHeadComponents }) => {
+  setHeadComponents([
+    <style
+      key="prerender-bg"
+      dangerouslySetInnerHTML={{
+        __html: `html,body{background:#000;color:#fafafa;margin:0;}`,
+      }}
+    />,
+  ]);
+};

@@ -61,7 +61,7 @@ const ContactInfo = styled.div`
 
 const UserInfo = () => {
   const userName = "Ayodeji Abodunrin";
-  const userProfession = "Software Engineer";
+  const userProfession = "Backend Engineer & Solutions Architect";
 
   return (
     <Root>
@@ -84,20 +84,21 @@ const UserInfo = () => {
 
       <ContactInfo>
         <p>
-          You have a project in mind or something better{" "}
+          Got something interesting to build?{" "}
           <span role="img" aria-label="smiley">
             &#128522;
           </span>
-          ?
         </p>
         <a href="mailto:aboayosam@gmail.com">Email: aboayosam@gmail.com</a>
-        <a href="tel:+2348153706096">Call: +234(0)8153706096</a>
         <a
           href="https://www.linkedin.com/in/abodunrinayodeji/"
           target="_blank"
           rel="noreferrer"
         >
           LinkedIn: abodunrinayodeji
+        </a>
+        <a href="https://github.com/omob" target="_blank" rel="noreferrer">
+          GitHub: omob
         </a>
       </ContactInfo>
     </Root>
