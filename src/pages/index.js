@@ -128,7 +128,7 @@ const IndexPage = () => {
     <Layout>
       <Seo
         title="Intro"
-        description="Backend engineer and solutions architect based in Lagos. Building payment infrastructure, leading engineering at 9jaPay and Canalis Labs, and open-sourcing Ojuri — a multi-agent fraud detection platform."
+        description="Backend engineer and solutions architect based in Lagos. Building payment infrastructure, leading the banking and payments engineering arm at 9jaPay, heading engineering at Canalis Labs, and open-sourcing Ojuri — a multi-agent fraud detection platform."
       />
       <HomePageContent>
         <UserImageWrapper>
@@ -148,12 +148,12 @@ const IndexPage = () => {
         </Lead>
         <BodyBlock>
           <p>
-            I architect and lead the engineering behind financial systems
-            people rely on every day. Today, I lead backend engineering at
-            9jaPay (Nigerian fintech) and head engineering at Canalis Labs (a
-            multi-practice technology and transformation firm). In the open, I
-            build Ojuri, a multi-agent fraud detection platform for mobile
-            money and payment systems.
+            I architect and build the engineering behind financial systems
+            people rely on every day. Today, I lead the banking and payments
+            engineering arm at 9jaPay (a Nigerian fintech) and head engineering
+            at Canalis Labs (a multi-practice technology and transformation
+            firm). In the open, I build Ojuri, a multi-agent fraud detection
+            platform for mobile money and payment systems.
           </p>
           <p>
             Over the past 8+ years I've designed high-throughput payment
@@ -166,8 +166,9 @@ const IndexPage = () => {
             Kafka, Google Pub/Sub, AWS.
           </p>
           <p>
-            I hold a Master's in Information Technology from the University of
-            Lagos and a BSc in Computer Science.
+            Recently completed an M.Sc. in Computer Science at the University
+            of East London, on top of a Master's in Information Technology from
+            the University of Lagos and a BSc in Computer Science.
           </p>
           <p>Got something interesting to build? Let's talk.</p>
         </BodyBlock>

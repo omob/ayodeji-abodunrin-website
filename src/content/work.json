@@ -9,7 +9,7 @@
     {
       "title": "9jaPay",
       "subtitle": "Senior Backend Engineer & Engineering Manager · 2024–Present",
-      "body": "Leading backend engineering at a Nigerian fintech building payment processing and developer-platform infrastructure. Work spans interbank transfer pipelines, ledger and reconciliation systems, fraud detection APIs, and the developer interfaces that sit on top.",
+      "body": "Leading the banking and payment engineering arm at a Nigerian fintech building payment processing and developer-platform infrastructure. Work spans interbank transfer pipelines, ledger and reconciliation systems, fraud detection APIs, and the developer interfaces that sit on top.",
       "stack": "Node.js, TypeScript, PostgreSQL, GraphQL, Kafka, Google Pub/Sub, AWS."
     },
     {
@@ -46,6 +46,23 @@
       "subtitle": "DevCommunity Mentorship · December 2025",
       "body": "Talk covering the Model Context Protocol (MCP) specification and how it standardizes the integration layer between AI models and external systems and APIs.",
       "link": { "href": "#", "label": "View on LinkedIn →" }
+    }
+  ],
+  "education": [
+    {
+      "title": "University of East London",
+      "subtitle": "M.Sc. Computer Science · 2026",
+      "body": "Second Master's. Dissertation on multi-agent fraud detection for mobile money and payment systems — the work that seeded Ojuri."
+    },
+    {
+      "title": "University of Lagos",
+      "subtitle": "Master in Information Technology · 2017–2019",
+      "body": "First Master's, covering information systems, software engineering, and enterprise IT."
+    },
+    {
+      "title": "Houdegbe North American University, Benin",
+      "subtitle": "B.Sc. Computer Science · 2011–2014",
+      "body": "Undergraduate degree in Computer Science."
     }
   ]
 }

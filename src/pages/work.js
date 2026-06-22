@@ -178,6 +178,22 @@ const WorkPage = () => {
             </CardList>
           </>
         )}
+
+        {work.education && work.education.length > 0 && (
+          <>
+            <SectionHeading>Education</SectionHeading>
+            <SectionLead>Where I trained, formally.</SectionLead>
+            <CardList>
+              {work.education.map(item => (
+                <Card key={item.title}>
+                  <CardTitle>{item.title}</CardTitle>
+                  <CardSubtitle>{item.subtitle}</CardSubtitle>
+                  <CardBody>{item.body}</CardBody>
+                </Card>
+              ))}
+            </CardList>
+          </>
+        )}
       </WorkPageWrapper>
     </Layout>
   );
