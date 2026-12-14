@@ -73,7 +73,7 @@ module.exports = {
             resolve: `gatsby-remark-images`,
             options: {
               backgroundColor: `transparent`,
-              maxWidth: 500,
+              maxWidth: 1000,
             },
           },
         ],
