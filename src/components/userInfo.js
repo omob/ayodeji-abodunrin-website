@@ -29,7 +29,6 @@ const Profession = styled.h3`
 const Focus = styled.p`
   font-size: 14px;
   color: #aaa;
-  letter-spacing: 1px;
   margin: 0;
 `;
 
