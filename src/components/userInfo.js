@@ -26,6 +26,13 @@ const Profession = styled.h3`
   }
 `;
 
+const Focus = styled.p`
+  font-size: 14px;
+  color: #aaa;
+  letter-spacing: 1px;
+  margin: 0;
+`;
+
 const ContactInfo = styled.div`
   position: relative;
   top: 50px;
@@ -74,13 +81,7 @@ const UserInfo = () => {
       />
       <UserName>{userName}</UserName>
       <Profession>{userProfession}</Profession>
-      <StaticImage
-        src={"../images/prog-languages.svg"}
-        alt="Languages"
-        layout="constrained"
-        height={40}
-        quality={100}
-      />
+      <Focus>Payments · Observability · AI agents</Focus>
 
       <ContactInfo>
         <p>
