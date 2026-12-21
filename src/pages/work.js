@@ -57,6 +57,28 @@ const Card = styled.article`
   }
 `;
 
+const CardPhotos = styled.div`
+  display: grid;
+  gap: 0.4em;
+  margin: 0 0 1.2em;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+`;
+
+const CardGallery = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4em;
+
+  img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+`;
+
 const CardTitle = styled.h3`
   font-size: 1.6em;
   margin: 0 0 0.2em;
@@ -156,6 +178,33 @@ const WorkPage = () => {
             <CardList>
               {work.talks.map(talk => (
                 <Card key={talk.title}>
+                  {talk.image && (
+                    <CardPhotos>
+                      <img
+                        src={talk.image.src}
+                        alt={talk.image.alt}
+                        loading="lazy"
+                      />
+                      {talk.gallery && (
+                        <CardGallery>
+                          {talk.gallery.map(photo => (
+                            <a
+                              key={photo.src}
+                              href={photo.src}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <img
+                                src={photo.src}
+                                alt={photo.alt}
+                                loading="lazy"
+                              />
+                            </a>
+                          ))}
+                        </CardGallery>
+                      )}
+                    </CardPhotos>
+                  )}
                   <CardTitle>{talk.title}</CardTitle>
                   <CardSubtitle>{talk.subtitle}</CardSubtitle>
                   <CardBody>{talk.body}</CardBody>
