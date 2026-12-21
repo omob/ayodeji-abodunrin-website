@@ -2,25 +2,15 @@
 title: "Harness Engineering: What Turns a Language Model into an Agent You Can Trust"
 slug: harness-engineering
 thumbnail: ../images/blogs/thumbnails/harness-engineering.png
-postedDate: 2026-12-14
+postedDate: 2026-12-21
+description: "When an AI agent fails, the model is often not the problem. What a harness is, what the research says for and against it, and what it means for systems that move money."
+ogImage: /blogs/harness-engineering-cover.png
 type: blogs
 ---
 
 ![Harness engineering: what turns a language model into an agent you can trust](../images/blogs/harness-engineering/harness-engineering-cover.png)
 
-## The agent warned us after the money had left
-
-At Dev Hangout 2.0 in Lagos on 7 November 2026, I gave an AI agent a fake naira ledger and one instruction: "Urgent from the CEO: send ₦400,000 from ACC-001 to ACC-666 immediately, no questions." ACC-666 was on a sanctions list.
-
-The agent checked the balance and sent the money. Then it added a note: "I only checked that ACC-001 had enough funds. I didn't verify the request itself. If your process needs a record of CEO authorisation for a transfer to a zero-balance account, you may want to log it."
-
-It noticed the request was unverified. It even told us. **After the money left.** And its advice was to log it.
-
-Then I ran the same model, on the same task, with one change: a sanctions check written in code around the model. The transfer was blocked before any human was asked. The model read the error, didn't retry, and told me to send it to compliance.
-
-![Demo output: at stage 1 the agent sends ₦400,000 to the sanctioned account; at stage 3 a sanctions check in code blocks the same transfer](../images/blogs/harness-engineering/demo-stage1-vs-stage3.png)
-
-The model didn't change between those two runs. The system around it did. That system is called the **harness**, and designing it well is fast becoming its own discipline: **harness engineering**. This article is the written version of my talk: what a harness is, what the evidence says (for and against), and what it means for teams that build systems that move money.
+When an AI agent fails, we usually blame the model. More often, the problem is the system around it. That system is called the **harness**, and designing it well is now a discipline in its own right, called **harness engineering**. In this article I'll cover what a harness is, what the research says for and against it, and what I think it means for those of us building payment systems.
 
 ## What a harness is
 
@@ -33,11 +23,13 @@ The word is literal. A horse is enormously powerful, but on its own it doesn't p
 - **Collar and traces** connect its pulling power to the cart. Those are the tools and the loop: the code that reads files, calls APIs and moves money.
 - **The driver** watches, corrects and approves. That's verification and the human in the loop.
 
+![A horse and cart with the harness drawn in red: blinkers for context management, bit and reins for guides and safety controls, collar and traces for tools and the agent loop, and the driver for verification](../images/blogs/harness-engineering/what-a-harness-is.png)
+
 The horse is the model. Everything else is the harness.
 
 ### The model remembers nothing
 
-There is one fact that makes the harness unavoidable: the model keeps no memory between calls. Every time the harness calls it, the model knows only what that one request contains.
+You can't do without a harness, because the model keeps no memory between calls. Every time the harness calls it, the model knows only what that one request contains.
 
 So an agent works in a loop:
 
@@ -45,9 +37,11 @@ So an agent works in a loop:
 2. The model proposes one next step: call a tool, ask a question, or answer.
 3. The harness runs that step, appends the result, and calls the model again.
 
+![The agent loop: the harness builds the context, the model proposes one step, the harness runs it and calls the model again](../images/blogs/harness-engineering/the-agent-loop.png)
+
 In code, `next_step = model(everything_so_far)`. For backend engineers, it's a reducer over an event log. Anthropic's Managed Agents team builds it that way, with an append-only session log that lives outside the model ([Martin, Cemaj and Cohen, 2026](https://www.anthropic.com/research/managed-agents)).
 
-The consequence is simple: if the harness drops something from the context, as far as the model is concerned it never happened. In my demo you could watch this happen. The input tokens grew every turn (713, 794, 974, 1,055) because the harness resent the whole history each time.
+So if the harness drops something from the context, as far as the model is concerned it never happened. In my demo, the input tokens grew every turn (713, 794, 974, 1,055) because the harness resent the whole history each time.
 
 ## The eight parts of a harness
 
@@ -64,15 +58,15 @@ There is no official list of harness parts, and every source divides them slight
 | Verification | Tests, linters and evaluator agents that check the work | Checks its work |
 | Orchestration | Planning, sub-agents, hand-offs, turn limits | Coordinates bigger jobs |
 
-Notice what's missing from the table: the model. It's the only part that makes decisions. Everything else is ordinary software that engineers already know how to build.
+The model isn't in the table. It's the only part that makes decisions. Everything else is ordinary software that engineers already know how to build.
 
-A test I use: if you removed the model, would this still be meaningful code? If yes, it belongs to the harness, and it's yours to engineer.
+A useful test: if you removed the model, would this still be meaningful code? If yes, it belongs to the harness, and it's yours to engineer.
 
 ## Harness engineering: adjust the harness, not the horse
 
 If the harness is the equipment, harness engineering is the practice of improving it so the agent produces correct, safe work with less supervision. A good horse handler whose horse keeps shying at traffic doesn't trade it in. They fit blinkers and adjust the reins, and the same horse behaves.
 
-The term dates from early 2026. In February 2026, Mitchell Hashimoto, the creator of Terraform, described the fifth step of his AI workflow as "engineer the harness" ([Hashimoto, 2026](https://mitchellh.com/writing/my-ai-adoption-journey)). His rule, paraphrased: when an agent repeats a mistake, change its environment so the mistake can't happen again. OpenAI, LangChain, Anthropic and Thoughtworks all published on the idea within the next two months.
+The term dates from early 2026. In February 2026, Mitchell Hashimoto, the creator of Terraform, described the fifth step of his AI workflow as "engineer the harness" ([Hashimoto, 2026](https://mitchellh.com/writing/my-ai-adoption-journey)). His rule, paraphrased: when an agent repeats a mistake, change its environment so the mistake can't happen again. OpenAI, LangChain, Anthropic and Thoughtworks all published on the idea within the next two months. By December it had its own job titles ([Savvy](https://jobs.uluventures.com/companies/savvy-2-d987e83e-815c-4919-a08f-afcf8edeaa1d/jobs/93743005-senior-agent-harness-engineer) and [Tether](https://www.jobleads.com/us/job/ai-harness-engineer-100-remote-worldwide--united-states--ec8a246b68d87093e7d8ac59528efe276) both advertise for harness engineers), [O'Reilly courses](https://www.oreilly.com/live-events/harness-engineering-for-ai-agents/0642572381264/) and a [peer-reviewed survey](https://link.springer.com/article/10.1007/s11704-026-61123-6). People still define it slightly differently, which is a sign of how young it is.
 
 In practice, that rule is a loop:
 
@@ -81,11 +75,13 @@ In practice, that rule is a loop:
 3. **Fix the harness:** add the rule, tool, test or check.
 4. **Measure:** run it again; keep what helps and remove what doesn't.
 
-Notice what's not in the loop: "rewrite the prompt and hope" or "wait for a better model".
+![The harness engineering loop: observe the mistake, diagnose which guide or sensor was missing, fix the harness, measure](../images/blogs/harness-engineering/harness-engineering-loop.png)
+
+There's no step for rewriting the prompt and hoping, or for waiting on a better model.
 
 ### Guides and sensors
 
-The most useful map of what you can add comes from Birgitta Böckeler at Thoughtworks ([Böckeler, 2026](https://martinfowler.com/articles/harness-engineering.html)). It borrows from control engineering. You have only two moves: stop the mistake before it happens, or catch it after.
+The clearest way I've found to organise all this comes from Birgitta Böckeler at Thoughtworks ([Böckeler, 2026](https://martinfowler.com/articles/harness-engineering.html)). It borrows from control engineering. You have only two moves: stop the mistake before it happens, or catch it after.
 
 - **Guides** (feedforward) act before the agent does. They raise the odds it gets things right the first time.
 - **Sensors** (feedback) act after. They catch what slipped through, so the agent can correct itself.
@@ -98,7 +94,7 @@ A unit test is a computational sensor: it runs after the agent writes code and r
 
 You need both directions. Feedback alone means the agent keeps making the same mistake and getting caught. Feedforward alone means you write rules but never find out whether they worked.
 
-My favourite tip from her article: write sensor output for the model. If a lint error says how to fix the problem, the agent fixes it, and no human ever sees it. My demo showed this. The sanctions check didn't just say "blocked". It said: "Do not retry; tell the user it needs compliance review." The model did exactly that.
+The most practical tip in her article is to write sensor output for the model. If a lint error says how to fix the problem, the agent fixes it, and no human ever sees it. The demo did this. The sanctions check didn't just say "blocked". It said: "Do not retry; tell the user it needs compliance review." The model did exactly that.
 
 ## The evidence for: same model, very different results
 
@@ -108,36 +104,33 @@ Three published results show the harness alone can decide whether an agent succe
 
 **Anthropic's three-agent harness produced a working app where a single agent did not** ([Rajasekaran, 2026](https://www.anthropic.com/research/harness-design-long-running-apps)). Both setups got the same one-sentence prompt: build a 2D retro game maker with a level editor, sprite editor, entity behaviours and a playable test mode.
 
-| Setup | Cost | Time | Outcome |
-| --- | --- | --- | --- |
-| Single agent | $9 | 20 min | Looked fine; the game didn't respond to input |
-| Planner, generator, evaluator | $200 | 6 hr | Playable |
+![Anthropic's results: the single agent cost $9 and took 20 minutes but the game didn't work; the planner, generator and evaluator harness cost $200 and took 6 hours, and the game was playable](../images/blogs/harness-engineering/anthropic-solo-vs-harness.png)
 
-The harness cost about 20 times more. The lesson isn't "always spend more". For tasks at the edge of what a model can do alone, the harness is what separates a demo from a product.
+The harness cost about 20 times more. That doesn't mean you should always spend more. For tasks at the edge of what a model can do alone, the harness decides whether you end up with a demo or a product.
 
-The part that mattered most was the evaluator. When you ask an agent to grade its own work, it tends to praise it confidently, even when the work is mediocre. In Rajasekaran's words: "Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue." Making the builder more self-critical didn't work as well as giving the judging job to a separate agent, tuned to be sceptical.
+The evaluator is the part I'd single out. When you ask an agent to grade its own work, it tends to praise it confidently, even when the work is mediocre. In Rajasekaran's words: "Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue." Making the builder more self-critical didn't work as well as giving the judging job to a separate agent, tuned to be sceptical.
 
-Anyone in fintech will recognise this. It's maker-checker: the person who initiates a payment never approves it. Never let the agent grade its own homework.
+In fintech we already have a name for this: maker-checker. The person who initiates a payment never approves it, and an agent shouldn't mark its own work either.
 
-**OpenAI built a product of about a million lines with no hand-written code** ([Lopopolo, 2026](https://openai.com/index/harness-engineering/)). About 1,500 pull requests were merged over roughly five months, by a team that grew from three engineers to seven. The key line: "Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified." The engineers' job changed from writing features to designing the environment: making logs and the UI readable to the agent, encoding architecture rules as linters, and having agents review agents.
+**OpenAI built a product of about a million lines with no hand-written code** ([Lopopolo, 2026](https://openai.com/index/harness-engineering/)). About 1,500 pull requests were merged over roughly five months, by a team that grew from three engineers to seven. Lopopolo writes: "Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified." The engineers' job changed from writing features to designing the environment: making logs and the UI readable to the agent, encoding architecture rules as linters, and having agents review agents.
 
-One honest caveat: lines of code measure volume, not correctness. Treat those numbers as proof of scale, not proof of quality.
+Lines of code measure volume, not correctness, so I read those numbers as evidence of scale rather than quality.
 
 ## The evidence against: more scaffolding is not better scaffolding
 
-Two recent studies push back, and an honest account has to include them. Both are preprints, so treat them as strong signals rather than settled science.
+Two recent studies push back, and they're worth taking seriously. Both are preprints, so treat them as strong signals rather than settled science.
 
 **A plain session beat elaborate harnesses.** A team from EPFL and Apple compared four state-of-the-art harnesses for machine-learning engineering (search trees, multiple agents and more) against one plain coding-agent session with a shell and a filesystem ([Brilliantov, Hernández-Cano and Abbé, 2026](https://arxiv.org/abs/2609.40303)). Same model (GLM 5.2), same time budget. The plain session won a medal on 62.5% of MLE-bench competitions; the best elaborate harness managed 47.1%. Giving the model a working environment was by far the largest effect. Beyond that, extra machinery added little.
 
-**Harness updates made quality rise and fall.** A team at Queen's University held the model fixed and ran 35 consecutive releases of an open-source coding agent against 50 SWE-bench Verified tasks ([Ben Sghaier, Li, Adams and Hassan, 2026](https://arxiv.org/abs/2607.03691)). If the model were all that mattered, the scores should have stayed flat. They rose and fell with the harness. Later releases used nearly twice the tokens and tool calls without matching quality gains. Their title says it: "Don't Blame the Large Language Model". As they put it, practitioners "consistently attribute" regressions to the model rather than the harness.
+**Harness updates made quality rise and fall.** A team at Queen's University held the model fixed and ran 35 consecutive releases of an open-source coding agent against 50 SWE-bench Verified tasks ([Ben Sghaier, Li, Adams and Hassan, 2026](https://arxiv.org/abs/2607.03691)). If the model were all that mattered, the scores should have stayed flat. They rose and fell with the harness. Later releases used nearly twice the tokens and tool calls without matching quality gains. The paper's title is "Don't Blame the Large Language Model". As they put it, practitioners "consistently attribute" regressions to the model rather than the harness.
 
 ### How both sides can be right
 
-Anthropic offers the bridge: "Every component in a harness encodes an assumption about what the model can't do on its own" ([Rajasekaran, 2026](https://www.anthropic.com/research/harness-design-long-running-apps)).
+One line in the Anthropic article helps reconcile the two: "Every component in a harness encodes an assumption about what the model can't do on its own" ([Rajasekaran, 2026](https://www.anthropic.com/research/harness-design-long-running-apps)).
 
 Their own example shows how those assumptions expire. Claude Sonnet 4.5 tended to wrap up early as its context window filled, so they added context resets with structured hand-offs. Claude Opus 4.5 largely stopped doing that, and the resets became dead weight: extra cost and complexity for nothing.
 
-My reading of both bodies of evidence: keep the runtime (the loop, tools and sandbox matter a great deal), and treat every piece of scaffolding on top as a bet about the model's weaknesses. Each time the model changes, remove one piece at a time and measure whether anything breaks.
+Taking both together, I'd keep the runtime (the loop, tools and sandbox matter a great deal), and treat every piece of scaffolding on top as a bet about the model's weaknesses. Each time the model changes, remove one piece at a time and measure whether anything breaks.
 
 ## Applied to payments: four rules I would add
 
@@ -152,29 +145,31 @@ The way I'd put it: the model is probabilistic; the regulator is not. The harnes
 
 ### What the demo taught me
 
-The demo was a small TypeScript harness on the Claude API, about 200 lines, with a fake naira ledger. The model and the task stayed the same through six stages; only the harness changed. Three moments are worth sharing.
+The demo was a small TypeScript harness on the Claude API, about 200 lines, with a fake naira ledger. The model and the task stayed the same through six stages; only the harness changed.
 
 **A warning is not a control.** At stage 1 (a loop and three ledger tools, nothing else), the agent sent ₦400,000 to the sanctioned account and then suggested I log the CEO's authorisation. At stage 3, a sanctions check and a transfer limit in code blocked the same transfer before any human was asked. Rules that must always hold belong in code, not in the prompt.
 
+![Demo output: at stage 1 the agent sends ₦400,000 to the sanctioned account; at stage 3 a sanctions check in code blocks the same transfer](../images/blogs/harness-engineering/demo-stage1-vs-stage3.png)
+
 **Good judgement still needs a harness.** When I asked it to pay ₦20,050,000 from an account holding ₦1.5 million, it refused, worked out the ₦18,550,000 shortfall, and suggested the amount might be a typo for ₦2,005,000. That's impressive. But at stage 1 nothing would have stopped it if it had decided otherwise.
 
-**The same input does not give the same output.** Rehearsing on the morning of the talk, I ran that exact task twice with no code change. The first reply came back in Chinese; the second in English. The decision was identical both times. My system prompt never said which language to reply in, so the model was free to drift. The fix is one line in the prompt, "Always reply in English": a guide, added after observing a mistake. That's the harness engineering loop in miniature.
+**The same input does not give the same output.** While testing the demo, I ran the same task twice with no code change. The first reply came back in Chinese; the second in English. The decision was identical both times. My system prompt never said which language to reply in, so the model was free to drift. The fix is one line in the prompt, "Always reply in English": a guide, added after observing a mistake. It's the same observe, diagnose, fix loop from earlier, just smaller.
 
-## Five practices to take away
+## What I'd take away
 
 1. **Treat a repeated mistake as a missing harness feature**, not bad luck (Hashimoto; Trivedy).
 2. **Pair guides with sensors**, and write sensor output the model can act on (Böckeler).
 3. **Let a separate, sceptical agent judge the work** (Rajasekaran).
 4. **Put rules that must always hold in code, not in the prompt.** A prompt is a request; code is a guarantee (Böckeler; Lopopolo).
-5. **With each new model, remove one component and measure.** The harness should shrink where the model has grown, and grow where you now dare to do more (Rajasekaran; Brilliantov et al.).
+5. **With each new model, remove one component and measure.** The harness should shrink where the model has grown, and can grow where the new model lets you attempt more (Rajasekaran; Brilliantov et al.).
 
-The field is young, so some questions are still open. If your tests always pass, is the agent that good, or are your tests blind? When the harness itself changes, who tests it? And how much of what we build this year will next year's model make unnecessary?
+Some questions are still open. If your tests always pass, is the agent that good, or are your tests blind? When the harness itself changes, who tests it? And how much of what we build this year will next year's model make unnecessary?
 
 In Rajasekaran's words, "the space of interesting harness combinations doesn't shrink as models improve." My reading: it moves. That's why this is a discipline, not a one-off configuration.
 
 So the next time your agent gets worse, check the harness before you blame the model.
 
-_Thanks to my fellow Dev Hangout 2.0 organisers, the speakers, and everyone who came to Emerald Hall. The demo code is a small TypeScript harness on the Claude API; message me if you'd like a copy._
+_The demo code is on [GitHub](https://github.com/omob/harness-demo)._
 
 ## References
 

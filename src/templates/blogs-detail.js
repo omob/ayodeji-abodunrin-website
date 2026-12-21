@@ -93,7 +93,11 @@ const BreadCrumbs = styled.div`
 const BlogDetail = ({ data: { blog } }) => {
   return (
     <Layout>
-      <Seo title={blog.frontmatter.title} />
+      <Seo
+        title={blog.frontmatter.title}
+        description={blog.frontmatter.description}
+        image={blog.frontmatter.ogImage}
+      />
 
       <HeaderBanner>
         <h1>{blog.frontmatter.title}</h1>
@@ -114,6 +118,8 @@ export const query = graphql`
         slug
         stack
         title
+        description
+        ogImage
       }
       html
     }
