@@ -75,8 +75,12 @@ const CardPhotos = styled.div`
 
 const CardGallery = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.4em;
+
+  @media (max-width: 550px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 
 const CardTitle = styled.h3`
