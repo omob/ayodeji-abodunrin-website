@@ -10,7 +10,7 @@ import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import { useStaticQuery, graphql } from "gatsby";
 
-function Seo({ description, lang, meta, title }) {
+function Seo({ description, image, lang, meta, title }) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -29,6 +29,7 @@ function Seo({ description, lang, meta, title }) {
   );
 
   const metaDescription = description || site.siteMetadata.siteDescription;
+  const metaImage = `${site.siteMetadata.siteUrl}${image || site.siteMetadata.image}`;
 
   return (
     <Helmet
@@ -69,6 +70,10 @@ function Seo({ description, lang, meta, title }) {
           content: metaDescription,
         },
         {
+          property: `og:image`,
+          content: metaImage,
+        },
+        {
           property: `og:type`,
           content: `website`,
         },
@@ -82,7 +87,7 @@ function Seo({ description, lang, meta, title }) {
         },
         {
           name: `twitter:title`,
-          content: site.siteMetadata.siteTitle,
+          content: `${title} | ${site.siteMetadata.siteTitle}`,
         },
         {
           name: `twitter:description`,
@@ -90,7 +95,7 @@ function Seo({ description, lang, meta, title }) {
         },
         {
           name: `twitter:image`,
-          content: `${site.siteMetadata.siteUrl}${site.siteMetadata.image}`,
+          content: metaImage,
         },
       ].concat(meta)}
     />
@@ -105,6 +110,7 @@ Seo.defaultProps = {
 
 Seo.propTypes = {
   description: PropTypes.string,
+  image: PropTypes.string,
   lang: PropTypes.string,
   meta: PropTypes.arrayOf(PropTypes.object),
   title: PropTypes.string.isRequired,

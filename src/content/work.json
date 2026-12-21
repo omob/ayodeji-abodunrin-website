@@ -1,21 +1,28 @@
 {
   "cards": [
     {
+      "title": "Ritele",
+      "subtitle": "Founder · 2026–Present",
+      "body": "Self-hosted observability that draws your system's architecture from the OpenTelemetry data your services already send — a live map of services, databases, queues and external APIs, with health, traces, logs, metrics and capacity planning. Part of the NVIDIA Inception program.",
+      "link": { "href": "https://ritele.io", "label": "Visit ritele.io →" }
+    },
+    {
       "title": "Ojuri",
       "subtitle": "Creator & Maintainer · 2026–Present",
-      "body": "Open-source multi-agent system for fraud detection on mobile money and payment transactions. Designed around agent orchestration, rule and model registries, and an operator dashboard for analyst review.",
+      "body": "Open-source fraud detection platform for fintechs and payment companies. Runs on the company's own servers, scores each transaction in real time to allow, review or decline it, and explains every decline in plain language. Grew out of my M.Sc. dissertation on multi-agent fraud detection.",
+      "stack": "TypeScript, Python, Fastify, Kafka, PostgreSQL, Redis, ONNX Runtime, XGBoost.",
       "link": { "href": "https://ojuri.io", "label": "Visit ojuri.io →" }
     },
     {
       "title": "9jaPay",
-      "subtitle": "Senior Backend Engineer & Lead, Banking and Payment Services· 2022–Present",
+      "subtitle": "Senior Software Engineer · Banking & Payments Lead · 2022–Present",
       "body": "Leading the banking and payment engineering arm at 9jaPay, a Nigerian fintech, building payment processing and banking infrastructure. Work spans interbank transfer pipelines, ledger and reconciliation systems, fraud detection APIs, and the developer interfaces that sit on top.",
       "stack": "Node.js, TypeScript, PostgreSQL, GraphQL, Kafka, Google Pub/Sub, AWS."
     },
     {
       "title": "Canalis Labs",
-      "subtitle": "Head of Engineering · 2024–Present",
-      "body": "Heading engineering at a multi-practice technology and transformation firm. Owning engineering strategy, architecture, and delivery across the firm's client portfolio — from regulated financial services to enterprise platforms to high-growth startups."
+      "subtitle": "VP of Engineering · 2024–Present",
+      "body": "Leading engineering at a multi-practice technology and transformation firm. Owning engineering strategy, architecture, and delivery across the firm's client portfolio — from regulated financial services to enterprise platforms to high-growth startups."
     },
     {
       "title": "Enterprise Insurance Platforms",
@@ -29,15 +36,21 @@
       "stack": ".NET Core (C#), ASP.NET Core MVC, React, Microsoft SQL Server."
     },
     {
-      "title": "Deevcorp Digital Agency",
-      "subtitle": "Founder & Lead Engineer",
-      "body": "Founded and lead the engineering at Deevcorp, a digital agency shipping product work for clients across web, mobile, and payments. Notable builds include an employee shift-scheduling and time-sheet platform, and an online retail application supporting one-off payments and recurring subscription billing with stored payment instruments.",
-      "stack": "Node.js, React, React Native, MongoDB."
+      "title": "Ayok Software Solutions",
+      "subtitle": "Co-Founder & Full-Stack Engineer · March 2021 – January 2022",
+      "body": "Built a timesheet management and shift-scheduling system for MLS Security, a UK security company, covering employees, clients, contracts, shift assignment, and clock-in and clock-out tracking.",
+      "stack": "Angular, Node.js, MongoDB."
     },
     {
       "title": "Paul Usoro & Co",
-      "subtitle": "Head, Information Technology · September 2017 – March 2021",
+      "subtitle": "Head of IT (2019–2021) · Information Service Officer (2017–2019)",
       "body": "Headed IT for one of Nigeria's leading commercial law firms. Revamped the firm's web presence, drove the migration to Microsoft 365 and SharePoint, and ran end-user training, support, and infrastructure across servers, networks, and IT policy."
+    },
+    {
+      "title": "Deevcorp Digital Agency",
+      "subtitle": "Founder & Lead Engineer · January 2016 – May 2019",
+      "body": "Founded and led engineering at Deevcorp, a digital agency shipping product work for clients across web, mobile, and payments. Notable builds include an online retail application supporting one-off payments and recurring subscription billing with stored payment instruments.",
+      "stack": "Node.js, React, React Native, MongoDB."
     }
   ],
   "talks": [
@@ -45,7 +58,7 @@
       "title": "Model Context Protocol",
       "subtitle": "DevCommunity Mentorship · December 2025",
       "body": "Talk covering the Model Context Protocol (MCP) specification and how it standardizes the integration layer between AI models and external systems and APIs.",
-      "link": { "href": "#", "label": "View on LinkedIn →" }
+      "link": { "href": "/blogs/why-your-api-needs-an-mcp-server", "label": "Read the article →" }
     }
   ],
   "education": [

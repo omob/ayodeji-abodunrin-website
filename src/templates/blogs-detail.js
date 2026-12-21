@@ -56,9 +56,54 @@ const Content = styled(SectionWrapper)`
   height: contain;
   font-size: 16px;
 
+  table th,
   table td {
+    vertical-align: top;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  table th {
+    color: #888;
     font-size: 14px;
-    line-height: 1.2;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  table td {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  table td:first-child {
+    font-weight: bold;
+  }
+
+  @media (max-width: 767px) {
+    table thead {
+      display: none;
+    }
+
+    table,
+    table tbody,
+    table tr,
+    table td {
+      display: block;
+    }
+
+    table td {
+      padding: 0;
+      border-bottom: none;
+    }
+
+    table tr {
+      padding: 0.8em 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    table td:last-child {
+      color: #888;
+    }
   }
 
   @media (min-width: 768px) {
@@ -93,7 +138,11 @@ const BreadCrumbs = styled.div`
 const BlogDetail = ({ data: { blog } }) => {
   return (
     <Layout>
-      <Seo title={blog.frontmatter.title} />
+      <Seo
+        title={blog.frontmatter.title}
+        description={blog.frontmatter.description}
+        image={blog.frontmatter.ogImage}
+      />
 
       <HeaderBanner>
         <h1>{blog.frontmatter.title}</h1>
@@ -114,6 +163,8 @@ export const query = graphql`
         slug
         stack
         title
+        description
+        ogImage
       }
       html
     }
