@@ -81,7 +81,7 @@ const UserInfo = () => {
       />
       <UserName>{userName}</UserName>
       <Profession>{userProfession}</Profession>
-      <Focus>Payments · Observability · AI agents</Focus>
+      <Focus>Solutions Architect · Payments · Observability · AI agents</Focus>
 
       <ContactInfo>
         <p>
