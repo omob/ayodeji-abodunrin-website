@@ -4,8 +4,8 @@ require("dotenv").config({
 
 module.exports = {
   siteMetadata: {
-    title: `Ayodeji Abodunrin — Backend Engineer & Solutions Architect`,
-    description: `Backend engineer and solutions architect based in Lagos. Founder of Ritele, self-hosted observability; leading the banking and payments engineering arm at 9jaPay; VP of Engineering at Canalis Labs; and open-sourcing Ojuri, a fraud detection platform.`,
+    title: `Ayodeji Abodunrin — Software Engineer & Solutions Architect`,
+    description: `Software engineer and solutions architect based in Lagos. Founder of Ritele, self-hosted observability; leading the banking and payments engineering arm at 9jaPay; VP of Engineering at Canalis Labs; and open-sourcing Ojuri, a fraud detection platform.`,
     author: `@omo_b33`,
     url: `https://www.ayodejiabodunrin.com`,
     twitterUsername: "@omo_b33",

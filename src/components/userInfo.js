@@ -26,6 +26,12 @@ const Profession = styled.h3`
   }
 `;
 
+const Focus = styled.p`
+  font-size: 14px;
+  color: #aaa;
+  margin: 0;
+`;
+
 const ContactInfo = styled.div`
   position: relative;
   top: 50px;
@@ -61,7 +67,7 @@ const ContactInfo = styled.div`
 
 const UserInfo = () => {
   const userName = "Ayodeji Abodunrin";
-  const userProfession = "Backend Engineer & Solutions Architect";
+  const userProfession = "Software Engineer & Solutions Architect";
 
   return (
     <Root>
@@ -74,13 +80,11 @@ const UserInfo = () => {
       />
       <UserName>{userName}</UserName>
       <Profession>{userProfession}</Profession>
-      <StaticImage
-        src={"../images/prog-languages.svg"}
-        alt="Languages"
-        layout="constrained"
-        height={40}
-        quality={100}
-      />
+      <Focus>
+        Solutions Architect
+        <br />
+        Payments · Observability · AI agents
+      </Focus>
 
       <ContactInfo>
         <p>
