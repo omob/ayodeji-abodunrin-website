@@ -55,6 +55,12 @@
   ],
   "talks": [
     {
+      "title": "Harness Engineering",
+      "subtitle": "DevCommunity · November 2026",
+      "body": "What turns a language model into an agent you can trust, with a live demo of a payments agent built up one harness component at a time.",
+      "link": { "href": "/blogs/harness-engineering", "label": "Read the article →" }
+    },
+    {
       "title": "Model Context Protocol",
       "subtitle": "DevCommunity Mentorship · December 2025",
       "body": "Talk covering the Model Context Protocol (MCP) specification and how it standardizes the integration layer between AI models and external systems and APIs.",
