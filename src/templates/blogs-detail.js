@@ -56,9 +56,27 @@ const Content = styled(SectionWrapper)`
   height: contain;
   font-size: 16px;
 
+  table th,
+  table td {
+    vertical-align: top;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  table th {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
   table td {
     font-size: 14px;
-    line-height: 1.2;
+    line-height: 1.4;
+  }
+
+  table td:first-child {
+    font-weight: bold;
   }
 
   @media (min-width: 768px) {
