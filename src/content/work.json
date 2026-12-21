@@ -58,14 +58,14 @@
       "title": "Harness Engineering",
       "subtitle": "DevCommunity · November 2026",
       "image": {
-        "src": "/talks/harness-engineering-dev-hangout.jpg",
+        "file": "harness-engineering-dev-hangout.jpg",
         "alt": "Ayodeji Abodunrin speaking at Dev Hangout 2.0 in Lagos"
       },
       "gallery": [
-        { "src": "/talks/dev-hangout-audience.jpg", "alt": "Attendees in front of the Dev Hangout 2.0 banner" },
-        { "src": "/talks/dev-hangout-stage.jpg", "alt": "The stage and audience at Dev Hangout 2.0" },
-        { "src": "/talks/dev-hangout-group-1.jpg", "alt": "Group photo at the Dev Hangout 2.0 banner" },
-        { "src": "/talks/dev-hangout-group-2.jpg", "alt": "Group at the Dev Hangout 2.0 banner" }
+        { "file": "dev-hangout-audience.jpg", "alt": "All attendees in front of the Dev Hangout 2.0 banner" },
+        { "file": "dev-hangout-stage.jpg", "alt": "The stage and audience at Dev Hangout 2.0" },
+        { "file": "dev-hangout-group-1.jpg", "alt": "Four people, two in Ritele T-shirts, by the event sponsor board" },
+        { "file": "dev-hangout-group-2.jpg", "alt": "Four people in front of the Dev Hangout 2.0 speaker wall" }
       ],
       "body": "What turns a language model into an agent you can trust, with a live demo of a payments agent built up one harness component at a time.",
       "link": { "href": "/blogs/harness-engineering", "label": "Read the article →" }

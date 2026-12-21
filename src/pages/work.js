@@ -1,3 +1,5 @@
+import { graphql } from "gatsby";
+import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import styled from "styled-components";
 import Layout from "../components/layout";
@@ -57,27 +59,24 @@ const Card = styled.article`
   }
 `;
 
+const TalkList = styled(CardList)`
+  align-items: start;
+`;
+
 const CardPhotos = styled.div`
   display: grid;
   gap: 0.4em;
   margin: 0 0 1.2em;
 
   img {
-    display: block;
-    width: 100%;
     margin: 0;
   }
 `;
 
 const CardGallery = styled.div`
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
   gap: 0.4em;
-
-  img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
 `;
 
 const CardTitle = styled.h3`
@@ -138,7 +137,10 @@ const SectionLead = styled.p`
   max-width: 720px;
 `;
 
-const WorkPage = () => {
+const WorkPage = ({ data }) => {
+  const talkPhoto = file =>
+    data.talkPhotos.nodes.find(node => node.base === file);
+
   return (
     <Layout>
       <Seo
@@ -176,32 +178,37 @@ const WorkPage = () => {
             <SectionLead>
               Section that grows as I give more talks. Most recent first.
             </SectionLead>
-            <CardList>
+            <TalkList>
               {work.talks.map(talk => (
                 <Card key={talk.title}>
-                  {talk.image && (
+                  {(talk.image || talk.gallery) && (
                     <CardPhotos>
-                      <img
-                        src={talk.image.src}
-                        alt={talk.image.alt}
-                        loading="lazy"
-                      />
+                      {talk.image && (
+                        <GatsbyImage
+                          image={
+                            talkPhoto(talk.image.file).childImageSharp.hero
+                          }
+                          alt={talk.image.alt}
+                        />
+                      )}
                       {talk.gallery && (
                         <CardGallery>
-                          {talk.gallery.map(photo => (
-                            <a
-                              key={photo.src}
-                              href={photo.src}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <img
-                                src={photo.src}
-                                alt={photo.alt}
-                                loading="lazy"
-                              />
-                            </a>
-                          ))}
+                          {talk.gallery.map(photo => {
+                            const node = talkPhoto(photo.file);
+                            return (
+                              <a
+                                key={photo.file}
+                                href={node.publicURL}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <GatsbyImage
+                                  image={node.childImageSharp.thumb}
+                                  alt={photo.alt}
+                                />
+                              </a>
+                            );
+                          })}
                         </CardGallery>
                       )}
                     </CardPhotos>
@@ -216,7 +223,7 @@ const WorkPage = () => {
                   )}
                 </Card>
               ))}
-            </CardList>
+            </TalkList>
           </>
         )}
 
@@ -241,3 +248,23 @@ const WorkPage = () => {
 };
 
 export default WorkPage;
+
+export const query = graphql`
+  {
+    talkPhotos: allFile(
+      filter: {
+        sourceInstanceName: { eq: "images" }
+        relativeDirectory: { eq: "talks" }
+      }
+    ) {
+      nodes {
+        base
+        publicURL
+        childImageSharp {
+          hero: gatsbyImageData(width: 1000)
+          thumb: gatsbyImageData(width: 280, aspectRatio: 1.333)
+        }
+      }
+    }
+  }
+`;
