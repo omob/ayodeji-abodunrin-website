@@ -65,6 +65,7 @@ const CardPhotos = styled.div`
   img {
     display: block;
     width: 100%;
+    margin: 0;
   }
 `;
 
