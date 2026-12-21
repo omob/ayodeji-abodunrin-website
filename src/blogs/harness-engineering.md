@@ -176,7 +176,7 @@ _The demo code is on [GitHub](https://github.com/omob/harness-demo)._
 - Ben Sghaier, O., Li, H., Adams, B. and Hassan, A. E. (2026). [Don't Blame the Large Language Model: How Agent Harness Evolution Shapes Coding Agent Quality](https://arxiv.org/abs/2607.03691). arXiv:2607.03691 (preprint).
 - Böckeler, B. (2026). [Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html). martinfowler.com, 2 April.
 - Brilliantov, K., Hernández-Cano, A. and Abbé, E. (2026). [How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?](https://arxiv.org/abs/2609.40303) arXiv:2609.40303 (preprint).
-- Hashimoto, M. (2026). [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey). mitchellh.com.
+- Hashimoto, M. (2026). [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey). mitchellh.com, 5 February.
 - Lopopolo, R. (2026). [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/). OpenAI, 11 February.
 - Martin, L., Cemaj, G. and Cohen, M. (2026). [Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/research/managed-agents). Anthropic, 8 April.
 - Rajasekaran, P. (2026). [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps). Anthropic, 24 March.
