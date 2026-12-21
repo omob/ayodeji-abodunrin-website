@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import Layout from "../components/layout";
 import Seo from "../components/seo";
+import ContentLink from "../components/contentLink";
 import { SectionWrapper } from "../components/common";
 import work from "../content/work.json";
 
@@ -87,7 +88,7 @@ const CardStack = styled.p`
   }
 `;
 
-const CardLink = styled.a`
+const CardLink = styled(ContentLink)`
   color: #f2994a;
   text-decoration: none;
   font-size: 0.95em;
@@ -140,13 +141,7 @@ const WorkPage = () => {
                 </CardStack>
               )}
               {card.link && (
-                <CardLink
-                  href={card.link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {card.link.label}
-                </CardLink>
+                <CardLink href={card.link.href}>{card.link.label}</CardLink>
               )}
             </Card>
           ))}
@@ -165,11 +160,7 @@ const WorkPage = () => {
                   <CardSubtitle>{talk.subtitle}</CardSubtitle>
                   <CardBody>{talk.body}</CardBody>
                   {talk.link && (
-                    <CardLink
-                      href={talk.link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <CardLink href={talk.link.href}>
                       {talk.link.label}
                     </CardLink>
                   )}

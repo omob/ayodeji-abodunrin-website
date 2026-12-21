@@ -2,6 +2,7 @@ import React from "react";
 import styled from "styled-components";
 import Layout from "../components/layout";
 import Seo from "../components/seo";
+import ContentLink from "../components/contentLink";
 import { StaticImage } from "gatsby-plugin-image";
 import {
   SectionWrapper,
@@ -150,15 +151,15 @@ const IndexPage = () => {
           <p>
             I architect and build the engineering behind financial systems
             people rely on every day. Today, I lead the banking and payments
-            engineering arm at 9jaPay (a Nigerian fintech) and lead engineering
-            at Canalis Labs (a multi-practice technology and transformation
-            firm) as VP of Engineering. I'm also building Ritele, self-hosted
+            engineering arm at 9jaPay (a Nigerian fintech) and am VP of
+            Engineering at Canalis Labs (a multi-practice technology and
+            transformation firm). I'm also building Ritele, self-hosted
             observability that draws your architecture from live OpenTelemetry
             data, and Ojuri, an open-source fraud detection platform for
             fintechs and payment companies.
           </p>
           <p>
-            Over the past 8+ years I've designed high-throughput payment
+            Over the past 10+ years I've designed high-throughput payment
             platforms, built ledger and reconciliation systems for multi-tenant
             banking, and led cross-functional teams delivering enterprise
             insurance platforms across Life, General, and Health product lines.
@@ -188,9 +189,9 @@ const IndexPage = () => {
               <li key={index}>
                 {item.text}
                 {item.link && (
-                  <a href={item.link.href} target="_blank" rel="noreferrer">
+                  <ContentLink href={item.link.href}>
                     {item.link.label}
-                  </a>
+                  </ContentLink>
                 )}
               </li>
             ))}

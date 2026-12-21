@@ -42,15 +42,15 @@
       "stack": "Angular, Node.js, MongoDB."
     },
     {
+      "title": "Paul Usoro & Co",
+      "subtitle": "Head of IT (2019–2021) · Information Service Officer (2017–2019)",
+      "body": "Headed IT for one of Nigeria's leading commercial law firms. Revamped the firm's web presence, drove the migration to Microsoft 365 and SharePoint, and ran end-user training, support, and infrastructure across servers, networks, and IT policy."
+    },
+    {
       "title": "Deevcorp Digital Agency",
       "subtitle": "Founder & Lead Engineer · January 2016 – May 2019",
       "body": "Founded and led engineering at Deevcorp, a digital agency shipping product work for clients across web, mobile, and payments. Notable builds include an online retail application supporting one-off payments and recurring subscription billing with stored payment instruments.",
       "stack": "Node.js, React, React Native, MongoDB."
-    },
-    {
-      "title": "Paul Usoro & Co",
-      "subtitle": "Head of IT (2019–2021) · Information Service Officer (2017–2019)",
-      "body": "Headed IT for one of Nigeria's leading commercial law firms. Revamped the firm's web presence, drove the migration to Microsoft 365 and SharePoint, and ran end-user training, support, and infrastructure across servers, networks, and IT policy."
     }
   ],
   "talks": [

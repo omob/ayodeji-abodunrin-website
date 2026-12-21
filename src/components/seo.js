@@ -87,7 +87,7 @@ function Seo({ description, image, lang, meta, title }) {
         },
         {
           name: `twitter:title`,
-          content: title,
+          content: `${title} | ${site.siteMetadata.siteTitle}`,
         },
         {
           name: `twitter:description`,
