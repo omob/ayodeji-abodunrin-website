@@ -1,12 +1,20 @@
 {
-  "updated": "June 2026",
+  "updated": "December 2026",
   "items": [
     {
-      "text": "Building Ojuri — an open-source multi-agent fraud detection platform for mobile money and payment systems.",
+      "text": "Building Ritele — self-hosted observability that draws your architecture from live OpenTelemetry data. Now part of the NVIDIA Inception program.",
+      "link": { "href": "https://ritele.io", "label": "Visit ritele.io →" }
+    },
+    {
+      "text": "Building Ojuri — an open-source fraud detection platform for fintechs and payment companies.",
       "link": { "href": "https://ojuri.io", "label": "Visit ojuri.io →" }
     },
     {
-      "text": "Leading the banking and payment engineering arm at 9jaPay, and heading engineering at Canalis Labs."
+      "text": "Leading the banking and payment engineering arm at 9jaPay, and engineering at Canalis Labs as VP of Engineering."
+    },
+    {
+      "text": "New on the blog: Harness Engineering — what turns a language model into an agent you can trust.",
+      "link": { "href": "/blogs/harness-engineering", "label": "Read it →" }
     },
     {
       "text": "Recently completed my M.Sc. Computer Science dissertation at the University of East London on multi-agent fraud detection for mobile money — the work that seeded Ojuri."
@@ -15,8 +23,8 @@
       "text": "Deepening AWS infrastructure work (Lambda, SQS, API Gateway, RDS)."
     },
     {
-      "text": "Recently spoke at DevCommunity mentorship (December 2025) on Model Context Protocol (MCP) — covering how AI agents integrate with external systems through standardized tool interfaces.",
-      "link": { "href": "#", "label": "LinkedIn post →" }
+      "text": "Spoke at DevCommunity mentorship (December 2025) on Model Context Protocol (MCP) — covering how AI agents integrate with external systems through standardized tool interfaces.",
+      "link": { "href": "/blogs/why-your-api-needs-an-mcp-server", "label": "Read the article →" }
     }
   ]
 }

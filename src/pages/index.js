@@ -128,7 +128,7 @@ const IndexPage = () => {
     <Layout>
       <Seo
         title="Intro"
-        description="Backend engineer and solutions architect based in Lagos. Building payment infrastructure, leading the banking and payments engineering arm at 9jaPay, heading engineering at Canalis Labs, and open-sourcing Ojuri — a multi-agent fraud detection platform."
+        description="Backend engineer and solutions architect based in Lagos. Founder of Ritele, self-hosted observability; leading the banking and payments engineering arm at 9jaPay; VP of Engineering at Canalis Labs; and open-sourcing Ojuri, a fraud detection platform."
       />
       <HomePageContent>
         <UserImageWrapper>
@@ -150,10 +150,12 @@ const IndexPage = () => {
           <p>
             I architect and build the engineering behind financial systems
             people rely on every day. Today, I lead the banking and payments
-            engineering arm at 9jaPay (a Nigerian fintech) and head engineering
+            engineering arm at 9jaPay (a Nigerian fintech) and lead engineering
             at Canalis Labs (a multi-practice technology and transformation
-            firm). In the open, I build Ojuri, a multi-agent fraud detection
-            platform for mobile money and payment systems.
+            firm) as VP of Engineering. I'm also building Ritele, self-hosted
+            observability that draws your architecture from live OpenTelemetry
+            data, and Ojuri, an open-source fraud detection platform for
+            fintechs and payment companies.
           </p>
           <p>
             Over the past 8+ years I've designed high-throughput payment
@@ -164,6 +166,11 @@ const IndexPage = () => {
           <p>
             Stack I live in: Node.js, TypeScript, .NET/C#, PostgreSQL, GraphQL,
             Kafka, Google Pub/Sub, AWS.
+          </p>
+          <p>
+            Day-to-day I lean on Claude Code, Claude Design, Figma,
+            custom-built MCP servers, and Copilot to move faster across design,
+            code, and review.
           </p>
           <p>
             Recently completed an M.Sc. in Computer Science at the University
