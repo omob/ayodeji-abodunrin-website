@@ -67,7 +67,7 @@ const ContactInfo = styled.div`
 
 const UserInfo = () => {
   const userName = "Ayodeji Abodunrin";
-  const userProfession = "Backend Engineer & Solutions Architect";
+  const userProfession = "Software Engineer & Solutions Architect";
 
   return (
     <Root>

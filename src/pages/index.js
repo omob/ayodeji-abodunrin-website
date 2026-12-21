@@ -129,7 +129,7 @@ const IndexPage = () => {
     <Layout>
       <Seo
         title="Intro"
-        description="Backend engineer and solutions architect based in Lagos. Founder of Ritele, self-hosted observability; leading the banking and payments engineering arm at 9jaPay; VP of Engineering at Canalis Labs; and open-sourcing Ojuri, a fraud detection platform."
+        description="Software engineer and solutions architect based in Lagos. Founder of Ritele, self-hosted observability; leading the banking and payments engineering arm at 9jaPay; VP of Engineering at Canalis Labs; and open-sourcing Ojuri, a fraud detection platform."
       />
       <HomePageContent>
         <UserImageWrapper>
@@ -145,7 +145,7 @@ const IndexPage = () => {
           Hi, <span>I'm Ayo!</span>
         </HeadingText>
         <Lead>
-          Backend engineer and solutions architect based in Lagos.
+          Software engineer and solutions architect based in Lagos.
         </Lead>
         <BodyBlock>
           <p>
