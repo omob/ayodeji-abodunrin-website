@@ -55,6 +55,22 @@
   ],
   "talks": [
     {
+      "title": "Harness Engineering",
+      "subtitle": "DevCommunity · November 2026",
+      "image": {
+        "file": "harness-engineering-dev-hangout.jpg",
+        "alt": "Ayodeji Abodunrin speaking at Dev Hangout 2.0 in Lagos"
+      },
+      "gallery": [
+        { "file": "dev-hangout-audience.jpg", "alt": "All attendees in front of the Dev Hangout 2.0 banner" },
+        { "file": "dev-hangout-stage.jpg", "alt": "The stage and audience at Dev Hangout 2.0" },
+        { "file": "dev-hangout-group-1.jpg", "alt": "Four people, two in Ritele T-shirts, by the event sponsor board" },
+        { "file": "dev-hangout-group-2.jpg", "alt": "Four people in front of the Dev Hangout 2.0 speaker wall" }
+      ],
+      "body": "What turns a language model into an agent you can trust, with a live demo of a payments agent built up one harness component at a time.",
+      "link": { "href": "/blogs/harness-engineering", "label": "Read the article →" }
+    },
+    {
       "title": "Model Context Protocol",
       "subtitle": "DevCommunity Mentorship · December 2025",
       "body": "Talk covering the Model Context Protocol (MCP) specification and how it standardizes the integration layer between AI models and external systems and APIs.",
