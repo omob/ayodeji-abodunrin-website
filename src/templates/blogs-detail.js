@@ -10,17 +10,13 @@ const SectionWrapper = styled.section`
   padding-top: 4em;
   padding-bottom: 4em;
 
-  h4 {
-    font-weight: normal;
-  }
-
   a {
     color: inherit;
   }
+
   @media (max-width: 768px) {
-    ${"" /* p {
-      font-size: 1.26em;
-    } */}
+    padding-left: 20px;
+    padding-right: 20px;
   }
 `;
 
@@ -37,7 +33,7 @@ const HeaderBanner = styled(SectionWrapper)`
     font-weight: bolder;
 
     @media (max-width: 768px) {
-      font-size: 3em;
+      font-size: 2.2em;
     }
   }
 `;
@@ -66,8 +62,7 @@ const Content = styled(SectionWrapper)`
   h2,
   h3,
   h4 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      "Helvetica Neue", sans-serif;
+    font-family: inherit;
     font-weight: 700;
     line-height: 1.3;
     margin: 2em 0 0.6em;
@@ -102,6 +97,14 @@ const Content = styled(SectionWrapper)`
     h3 {
       font-size: 20px;
     }
+
+    h4 {
+      font-size: 18px;
+    }
+  }
+
+  hr {
+    background: #2a2a2a;
   }
 
   table th,
@@ -163,6 +166,7 @@ const Content = styled(SectionWrapper)`
 
   code {
     background-color: #2c1d1d;
+    font-size: 0.85em;
   }
 `;
 
