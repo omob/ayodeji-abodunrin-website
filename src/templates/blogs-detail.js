@@ -64,7 +64,8 @@ const Content = styled(SectionWrapper)`
   }
 
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
       "Helvetica Neue", sans-serif;
     font-weight: 700;
@@ -78,6 +79,10 @@ const Content = styled(SectionWrapper)`
 
   h3 {
     font-size: 22px;
+  }
+
+  h4 {
+    font-size: 20px;
   }
 
   a {
