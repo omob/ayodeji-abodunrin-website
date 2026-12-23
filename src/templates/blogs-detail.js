@@ -13,16 +13,6 @@ const SectionWrapper = styled.section`
   h4 {
     font-weight: normal;
   }
-  p {
-    font-weight: 300;
-    font-size: 1.2em;
-    line-height: 1.6em;
-  }
-
-  ul li {
-    font-weight: 300;
-    line-height: 1.5em;
-  }
 
   a {
     color: inherit;
@@ -55,6 +45,59 @@ const Content = styled(SectionWrapper)`
   padding-top: 0;
   height: contain;
   font-size: 16px;
+
+  > * {
+    max-width: 680px;
+  }
+
+  p,
+  li {
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia,
+      serif;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #e6e6e6;
+  }
+
+  li {
+    margin-bottom: 0.4em;
+  }
+
+  h2,
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", sans-serif;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 2em 0 0.6em;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  a {
+    text-underline-offset: 0.15em;
+  }
+
+  @media (max-width: 768px) {
+    p,
+    li {
+      font-size: 18px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+  }
 
   table th,
   table td {
